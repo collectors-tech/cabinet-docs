@@ -1,0 +1,10 @@
+.git
+.github
+.gitattributes
+.assetsignore
+content
+scripts
+wrangler.json
+README.md
+SETUP-CHECKLIST.md
+CNAME

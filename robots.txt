@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://docs.cabinet.directory/sitemap.xml

@@ -1,0 +1,18 @@
+# Cabinet
+
+> Cabinet is a local-first desktop inventory and collection manager built with Rust, Slint, and SQLite WAL + FTS5 for serialized collectibles and fungible stock.
+
+- [Full site text](https://docs.cabinet.directory/llms-full.txt): Published Cabinet documentation in one file.
+- [Visual Feedback](https://feedback.cabinet.directory/p/cabinet/screens): Approved UI capture review rounds.
+
+## Documentation
+
+- [Getting Started](https://docs.cabinet.directory/docs/getting-started/): First launch, local SQLite vaults, primary hierarchy setup, themes, and keyboard navigation.
+- [Inventory & Dual Serialized / Fungible Stock](https://docs.cabinet.directory/docs/inventory/): Nested locations, Smart Filters, Shelf Grid vs. Dense Table, Inspector editing, and all 6 lifecycle actions.
+- [Rapid Scanner](https://docs.cabinet.directory/docs/rapid-scanner/): USB-HID barcode wedge, camera scanning, QR bin-location switching, and Stocktake mode.
+- [Discoveries & Market Watch](https://docs.cabinet.directory/docs/discoveries/): Unified Wishlist and Market Watch dashboard with saved searches and one-click triage.
+- [Purchases & Stackry Forwarders](https://docs.cabinet.directory/docs/purchases/): Purchase Orders, eBay & Stackry parcel matching, and true landed-cost calculation.
+- [Unified Inbox & AI Agent](https://docs.cabinet.directory/docs/inbox-and-agent/): Threaded intake for email receipts, Telegram bot photos, Stackry notices, and explicit Approve & Execute agent actions.
+- [Media Library](https://docs.cabinet.directory/docs/media-library/): Standalone photo and evidence library with All, Unlinked, and Linked triage views.
+- [Licensing & Offline Access](https://docs.cabinet.directory/docs/licensing/): Ed25519 offline machine certificates, 30-day validation window, Personal & Corporate seats, and non-destructive Read-Only fallback.
+- [Backup, Export & Recovery](https://docs.cabinet.directory/docs/backup-and-recovery/): SQLite WAL + FTS5 storage, consistent VACUUM INTO backups, CSV/JSON exports, valuation reports, and local-first privacy.

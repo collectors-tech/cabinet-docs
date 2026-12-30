@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Backup, Export &amp; Recovery — Cabinet Documentation</title>
+  <meta name="description" content="SQLite WAL + FTS5 storage, consistent VACUUM INTO backups, CSV/JSON exports, valuation reports, and local-first privacy.">
+  <link rel="icon" type="image/svg+xml" href="/img/cabinet-icon.svg">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">
+      <img src="/img/cabinet-icon.svg" alt="Cabinet" width="26" height="26">
+      <span>Cabinet</span>
+      <span class="brand-badge">Docs</span>
+    </a>
+    <nav class="topbar-nav" aria-label="Primary">
+      <a href="/docs/" class="active">Guides</a>
+      <a href="/search/" class="">Search</a>
+      <a href="https://feedback.cabinet.directory/p/cabinet/screens" target="_blank" rel="noopener noreferrer">Visual Feedback</a>
+      <a href="https://licence.cabinet.directory" target="_blank" rel="noopener noreferrer">Licence Portal</a>
+      <button id="theme-toggle" class="theme-btn" type="button" aria-label="Toggle color theme">Dark</button>
+    </nav>
+  </header>
+  <main class="docs-shell"><aside class="sidebar" aria-label="Documentation navigation">
+<div class="sidebar-group">
+<div class="sidebar-group-title">Start Here</div>
+<a href="/docs/getting-started/">Getting Started</a>
+</div>
+<div class="sidebar-group">
+<div class="sidebar-group-title">Core Workspace</div>
+<a href="/docs/inventory/">Inventory &amp; Dual Serialized / Fungible Stock</a>
+<a href="/docs/rapid-scanner/">Rapid Scanner</a>
+<a href="/docs/media-library/">Media Library</a>
+</div>
+<div class="sidebar-group">
+<div class="sidebar-group-title">Acquisition</div>
+<a href="/docs/discoveries/">Discoveries &amp; Market Watch</a>
+<a href="/docs/purchases/">Purchases &amp; Stackry Forwarders</a>
+</div>
+<div class="sidebar-group">
+<div class="sidebar-group-title">Automation</div>
+<a href="/docs/inbox-and-agent/">Unified Inbox &amp; AI Agent</a>
+</div>
+<div class="sidebar-group">
+<div class="sidebar-group-title">Account &amp; Licensing</div>
+<a href="/docs/licensing/">Licensing &amp; Offline Access</a>
+</div>
+<div class="sidebar-group">
+<div class="sidebar-group-title">Operations</div>
+<a href="/docs/backup-and-recovery/" class="active">Backup, Export &amp; Recovery</a>
+</div>
+</aside><article class="article"><div class="card-cat" style="margin-bottom:6px">Operations</div><h1>Backup, Export &amp; Recovery</h1>
+<p>Your collection data belongs on your own disk in open, inspectable formats. Cabinet is engineered so you can back up, export, and restore your vaults without vendor lock-in.</p>
+<h2 id="reports-and-valuation-exports">Reports and valuation exports</h2>
+<p>Open the <strong>Reports</strong> workspace to review total collection valuation, insured vs. uninsured value, serialized vs. fungible breakdowns, and low-stock summaries. Export full inventory tables to <strong>CSV</strong> or active-profile snapshots to <strong>JSON</strong> at any time.</p>
+<figure class="doc-figure" data-capture="REPORTS-OVERVIEW-ready-1360x840" data-sha256="ddeed1c404c6aa0023b63693b9cd546752c3ca79f94d0614a00e99bad9b23dc7">
+  <img src="/img/desktop-guide/reports-overview.png" alt="Cabinet Reports and Valuation overview" loading="lazy" width="1360" height="840">
+  <figcaption>
+    <span>Reports workspace with collection valuation summary, coverage metrics, and CSV export.</span>
+    <span class="fig-meta"><span class="fig-sha" title="SHA-256: ddeed1c404c6aa0023b63693b9cd546752c3ca79f94d0614a00e99bad9b23dc7">sha256:ddeed1c404c6</span><a class="fig-feedback" href="https://feedback.cabinet.directory/p/cabinet/screens?round=cabinet-2026-12-30-r1&amp;capture=REPORTS-OVERVIEW-ready-1360x840&amp;sha256=ddeed1c404c6aa0023b63693b9cd546752c3ca79f94d0614a00e99bad9b23dc7&amp;source=poc-local" target="_blank" rel="noopener noreferrer">Give feedback on this screenshot</a></span>
+  </figcaption>
+</figure>
+<h2 id="consistent-sqlite-backups-vacuum-into">Consistent SQLite backups (<code>VACUUM INTO</code>)</h2>
+<p>Because Cabinet runs SQLite in <strong>WAL (Write-Ahead Logging)</strong> mode, copying a live <code>.db</code> file with a plain file copy can miss uncommitted WAL frames. Instead, use <strong>Setup &amp; Settings → Storage → Create Backup</strong>, which executes SQLite's transactional <code>VACUUM INTO</code> command to produce a single, self-contained, consistent snapshot file.</p>
+<ul>
+<li><strong>Store backups outside the app folder:</strong> Keep upgrade and rollback backups on an external drive or cloud-synced backup folder outside the extracted Cabinet directory.</li>
+<li><strong>Restore workflow:</strong> Close active writes, select a verified backup snapshot in <strong>Setup &amp; Settings</strong>, and verify item counts and media paths after restore.</li>
+</ul>
+<figure class="doc-figure" data-capture="SETTINGS-WORKSPACE-ready-1360x840" data-sha256="b5d26c6252c6e36dc5e2ad3cd6a041460346f3fc9b2c6693997c979a1d11228c">
+  <img src="/img/desktop-guide/settings-workspace.png" alt="Cabinet Setup and Settings workspace" loading="lazy" width="1360" height="840">
+  <figcaption>
+    <span>Setup &amp; Settings workspace for primary hierarchy, module toggles, storage paths, and backups.</span>
+    <span class="fig-meta"><span class="fig-sha" title="SHA-256: b5d26c6252c6e36dc5e2ad3cd6a041460346f3fc9b2c6693997c979a1d11228c">sha256:b5d26c6252c6</span><a class="fig-feedback" href="https://feedback.cabinet.directory/p/cabinet/screens?round=cabinet-2026-12-30-r1&amp;capture=SETTINGS-WORKSPACE-ready-1360x840&amp;sha256=b5d26c6252c6e36dc5e2ad3cd6a041460346f3fc9b2c6693997c979a1d11228c&amp;source=poc-local" target="_blank" rel="noopener noreferrer">Give feedback on this screenshot</a></span>
+  </figcaption>
+</figure>
+<h2 id="local-first-diagnostics-and-privacy">Local-first diagnostics and privacy</h2>
+<ul>
+<li>Remote diagnostics are <strong>disabled by default</strong>. All runtime logs and activity diagnostics stay local unless you explicitly opt in and configure an endpoint.</li>
+<li>In-app <strong>Give feedback on this screen</strong> deep links carry only the screen enum, capture ID, PNG SHA-256, and app version — never your vault items, photos, credentials, or personal notes.</li>
+</ul><nav class="pager" aria-label="Guide pagination"><a href="/docs/licensing/">&larr; Licensing &amp; Offline Access</a><span></span></nav></article></main>
+  <footer class="footer">
+    <span>Cabinet Documentation · <strong>docs.cabinet.directory</strong></span>
+    <span><a href="/docs/">All Guides</a><a href="/search/">Search</a><a href="/llms.txt">llms.txt</a><a href="https://feedback.cabinet.directory/p/cabinet/screens" target="_blank" rel="noopener noreferrer">Feedback</a></span>
+  </footer>
+  <script src="/assets/js/docs.js"></script>
+</body>
+</html>

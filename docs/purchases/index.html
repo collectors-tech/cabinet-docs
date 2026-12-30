@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Purchases &amp; Stackry Forwarders — Cabinet Documentation</title>
+  <meta name="description" content="Purchase Orders, eBay &amp; Stackry parcel matching, and true landed-cost calculation.">
+  <link rel="icon" type="image/svg+xml" href="/img/cabinet-icon.svg">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">
+      <img src="/img/cabinet-icon.svg" alt="Cabinet" width="26" height="26">
+      <span>Cabinet</span>
+      <span class="brand-badge">Docs</span>
+    </a>
+    <nav class="topbar-nav" aria-label="Primary">
+      <a href="/docs/" class="active">Guides</a>
+      <a href="/search/" class="">Search</a>
+      <a href="https://feedback.cabinet.directory/p/cabinet/screens" target="_blank" rel="noopener noreferrer">Visual Feedback</a>
+      <a href="https://licence.cabinet.directory" target="_blank" rel="noopener noreferrer">Licence Portal</a>
+      <button id="theme-toggle" class="theme-btn" type="button" aria-label="Toggle color theme">Dark</button>
+    </nav>
+  </header>
+  <main class="docs-shell"><aside class="sidebar" aria-label="Documentation navigation">
+<div class="sidebar-group">
+<div class="sidebar-group-title">Start Here</div>
+<a href="/docs/getting-started/">Getting Started</a>
+</div>
+<div class="sidebar-group">
+<div class="sidebar-group-title">Core Workspace</div>
+<a href="/docs/inventory/">Inventory &amp; Dual Serialized / Fungible Stock</a>
+<a href="/docs/rapid-scanner/">Rapid Scanner</a>
+<a href="/docs/media-library/">Media Library</a>
+</div>
+<div class="sidebar-group">
+<div class="sidebar-group-title">Acquisition</div>
+<a href="/docs/discoveries/">Discoveries &amp; Market Watch</a>
+<a href="/docs/purchases/" class="active">Purchases &amp; Stackry Forwarders</a>
+</div>
+<div class="sidebar-group">
+<div class="sidebar-group-title">Automation</div>
+<a href="/docs/inbox-and-agent/">Unified Inbox &amp; AI Agent</a>
+</div>
+<div class="sidebar-group">
+<div class="sidebar-group-title">Account &amp; Licensing</div>
+<a href="/docs/licensing/">Licensing &amp; Offline Access</a>
+</div>
+<div class="sidebar-group">
+<div class="sidebar-group-title">Operations</div>
+<a href="/docs/backup-and-recovery/">Backup, Export &amp; Recovery</a>
+</div>
+</aside><article class="article"><div class="card-cat" style="margin-bottom:6px">Acquisition</div><h1>Purchases &amp; Stackry Forwarders</h1>
+<p>The <strong>Purchases</strong> workspace tracks every order from checkout through consolidation, international forwarding, customs, and final receipt into Inventory.</p>
+<h2 id="purchase-orders">Purchase Orders</h2>
+<p>Use the <strong>Purchase Orders</strong> tab to create new orders (<code>+ New PO</code>), record seller references, item prices, domestic shipping, and expected delivery dates. Once a parcel arrives and passes inspection, click <strong>Receive into Inventory</strong> to assign its Location and create the owned Inventory record in one transaction.</p>
+<figure class="doc-figure" data-capture="PURCHASES-POS-ready-1360x840" data-sha256="abcde3124ba52bc3e1220138792d101ca50ae681cfb5600473c1a7717249b4af">
+  <img src="/img/desktop-guide/purchases-pos.png" alt="Cabinet Purchase Orders view" loading="lazy" width="1360" height="840">
+  <figcaption>
+    <span>Purchases workspace showing active Purchase Orders and Receive into Inventory actions.</span>
+    <span class="fig-meta"><span class="fig-sha" title="SHA-256: abcde3124ba52bc3e1220138792d101ca50ae681cfb5600473c1a7717249b4af">sha256:abcde3124ba5</span><a class="fig-feedback" href="https://feedback.cabinet.directory/p/cabinet/screens?round=cabinet-2026-12-30-r1&amp;capture=PURCHASES-POS-ready-1360x840&amp;sha256=abcde3124ba52bc3e1220138792d101ca50ae681cfb5600473c1a7717249b4af&amp;source=poc-local" target="_blank" rel="noopener noreferrer">Give feedback on this screenshot</a></span>
+  </figcaption>
+</figure>
+<h2 id="ebay-stackry-parcel-matching">eBay &amp; Stackry parcel matching</h2>
+<p>Collectors buying across US marketplaces frequently consolidate multiple eBay orders at a freight forwarder such as <strong>Stackry</strong>. The <strong>eBay &amp; Stackry</strong> tab matches incoming forwarder parcels against open Purchase Orders and calculates <strong>true landed cost</strong>:</p>
+<ul>
+<li>Item purchase price and marketplace tax</li>
+<li>Domestic shipping to the forwarder</li>
+<li>Consolidation and international forwarding fees (allocated proportionally across items in the shipment)</li>
+<li>Import duties and customs clearance</li>
+</ul>
+<p>Receiving a matched Stackry parcel writes the full landed cost basis directly onto each resulting Inventory item so valuation and resale profit reports stay accurate.</p>
+<figure class="doc-figure" data-capture="PURCHASES-STACKRY-ready-1360x840" data-sha256="079c86a3f870a99c08bf65518963a9bee42d1bf3f6478d033bc6e7e12eab8d80">
+  <img src="/img/desktop-guide/purchases-stackry.png" alt="Cabinet eBay and Stackry parcel matching view" loading="lazy" width="1360" height="840">
+  <figcaption>
+    <span>eBay and Stackry forwarder parcel matching with landed cost calculation.</span>
+    <span class="fig-meta"><span class="fig-sha" title="SHA-256: 079c86a3f870a99c08bf65518963a9bee42d1bf3f6478d033bc6e7e12eab8d80">sha256:079c86a3f870</span><a class="fig-feedback" href="https://feedback.cabinet.directory/p/cabinet/screens?round=cabinet-2026-12-30-r1&amp;capture=PURCHASES-STACKRY-ready-1360x840&amp;sha256=079c86a3f870a99c08bf65518963a9bee42d1bf3f6478d033bc6e7e12eab8d80&amp;source=poc-local" target="_blank" rel="noopener noreferrer">Give feedback on this screenshot</a></span>
+  </figcaption>
+</figure><nav class="pager" aria-label="Guide pagination"><a href="/docs/discoveries/">&larr; Discoveries &amp; Market Watch</a><a href="/docs/inbox-and-agent/">Unified Inbox &amp; AI Agent &rarr;</a></nav></article></main>
+  <footer class="footer">
+    <span>Cabinet Documentation · <strong>docs.cabinet.directory</strong></span>
+    <span><a href="/docs/">All Guides</a><a href="/search/">Search</a><a href="/llms.txt">llms.txt</a><a href="https://feedback.cabinet.directory/p/cabinet/screens" target="_blank" rel="noopener noreferrer">Feedback</a></span>
+  </footer>
+  <script src="/assets/js/docs.js"></script>
+</body>
+</html>

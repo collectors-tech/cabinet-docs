@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Getting Started — Cabinet Documentation</title>
+  <meta name="description" content="First launch, local SQLite vaults, primary hierarchy setup, themes, and keyboard navigation.">
+  <link rel="icon" type="image/svg+xml" href="/img/cabinet-icon.svg">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">
+      <img src="/img/cabinet-icon.svg" alt="Cabinet" width="26" height="26">
+      <span>Cabinet</span>
+      <span class="brand-badge">Docs</span>
+    </a>
+    <nav class="topbar-nav" aria-label="Primary">
+      <a href="/docs/" class="active">Guides</a>
+      <a href="/search/" class="">Search</a>
+      <a href="https://feedback.cabinet.directory/p/cabinet/screens" target="_blank" rel="noopener noreferrer">Visual Feedback</a>
+      <a href="https://licence.cabinet.directory" target="_blank" rel="noopener noreferrer">Licence Portal</a>
+      <button id="theme-toggle" class="theme-btn" type="button" aria-label="Toggle color theme">Dark</button>
+    </nav>
+  </header>
+  <main class="docs-shell"><aside class="sidebar" aria-label="Documentation navigation">
+<div class="sidebar-group">
+<div class="sidebar-group-title">Start Here</div>
+<a href="/docs/getting-started/" class="active">Getting Started</a>
+</div>
+<div class="sidebar-group">
+<div class="sidebar-group-title">Core Workspace</div>
+<a href="/docs/inventory/">Inventory &amp; Dual Serialized / Fungible Stock</a>
+<a href="/docs/rapid-scanner/">Rapid Scanner</a>
+<a href="/docs/media-library/">Media Library</a>
+</div>
+<div class="sidebar-group">
+<div class="sidebar-group-title">Acquisition</div>
+<a href="/docs/discoveries/">Discoveries &amp; Market Watch</a>
+<a href="/docs/purchases/">Purchases &amp; Stackry Forwarders</a>
+</div>
+<div class="sidebar-group">
+<div class="sidebar-group-title">Automation</div>
+<a href="/docs/inbox-and-agent/">Unified Inbox &amp; AI Agent</a>
+</div>
+<div class="sidebar-group">
+<div class="sidebar-group-title">Account &amp; Licensing</div>
+<a href="/docs/licensing/">Licensing &amp; Offline Access</a>
+</div>
+<div class="sidebar-group">
+<div class="sidebar-group-title">Operations</div>
+<a href="/docs/backup-and-recovery/">Backup, Export &amp; Recovery</a>
+</div>
+</aside><article class="article"><div class="card-cat" style="margin-bottom:6px">Start Here</div><h1>Getting Started with Cabinet</h1>
+<p>Cabinet is a local-first desktop inventory and collection manager built for collectors and studios who manage both unique serialized collectibles and everyday fungible stock in one place.</p>
+<h2 id="first-launch-and-local-vaults">First launch and local vaults</h2>
+<p>Cabinet stores each vault in a local SQLite database configured with Write-Ahead Logging (WAL) and full-text search (FTS5). By default, Cabinet creates a folder-local <code>data</code> directory beside the application binary, or uses the path configured in <code>CABINET_DATA_DIR</code>.</p>
+<ul>
+<li><strong>Personal Vault (Home + Collections):</strong> Combines serialized collectibles (such as graded 1:18 diecast models and watches) with fungible home or garage stock (batteries, power-tool packs, spare NVMe drives).</li>
+<li><strong>Studio Stockroom:</strong> Keeps studio equipment, consumables, and workshop assets isolated in a separate vault with its own locations, valuation metrics, and audit trail.</li>
+</ul>
+<p>Switch vaults at any time from the header vault selector without restarting the application.</p>
+<figure class="doc-figure" data-capture="INV-VAULT-STUDIO-ready-1360x840" data-sha256="476ebe2b2fb6bfe6a94f0b1d05c63ae4b5939cabe9b4b1eb73fdc5db0f64895c">
+  <img src="/img/desktop-guide/studio-stockroom.png" alt="Cabinet Studio Stockroom vault" loading="lazy" width="1360" height="840">
+  <figcaption>
+    <span>Switching to the isolated Studio Stockroom vault from the header vault selector.</span>
+    <span class="fig-meta"><span class="fig-sha" title="SHA-256: 476ebe2b2fb6bfe6a94f0b1d05c63ae4b5939cabe9b4b1eb73fdc5db0f64895c">sha256:476ebe2b2fb6</span><a class="fig-feedback" href="https://feedback.cabinet.directory/p/cabinet/screens?round=cabinet-2026-12-30-r1&amp;capture=INV-VAULT-STUDIO-ready-1360x840&amp;sha256=476ebe2b2fb6bfe6a94f0b1d05c63ae4b5939cabe9b4b1eb73fdc5db0f64895c&amp;source=poc-local" target="_blank" rel="noopener noreferrer">Give feedback on this screenshot</a></span>
+  </figcaption>
+</figure>
+<h2 id="setup-wizard-and-primary-hierarchy">Setup Wizard and primary hierarchy</h2>
+<p>Open <strong>Setup &amp; Settings</strong> to choose the primary hierarchy that drives your left navigation tree:</p>
+<ul>
+<li><strong>Location-First:</strong> Sortly-style nested physical locations (for example, <em>Home → Study → Display Case A → Shelf 2</em> or <em>Garage → Rack 1 → Bin B4</em>).</li>
+<li><strong>Collection-First:</strong> Collector sets, series, and thematic buckets across physical rooms.</li>
+<li><strong>Category-First:</strong> Taxonomic item types such as Diecast, Watches, Trading Cards, Tools, or Electronics.</li>
+</ul>
+<p>You can also toggle optional modules (<strong>Rapid Scanner</strong>, <strong>Discoveries</strong>, <strong>Purchases &amp; Stackry</strong>, <strong>Unified Inbox</strong>, <strong>Media Library</strong>, and <strong>Reports</strong>) so the sidebar reflects only the workflows you use.</p>
+<figure class="doc-figure" data-capture="INV-HIERARCHY-COLLECTION-ready-1360x840" data-sha256="77bea3df21e1e1345a7813e7fc08827fc79ae733815becd43ef0634ca690e401">
+  <img src="/img/desktop-guide/hierarchy-collection-first.png" alt="Cabinet Inventory using Collection-First hierarchy" loading="lazy" width="1360" height="840">
+  <figcaption>
+    <span>Collection-First primary hierarchy mode organizing the sidebar by collector sets.</span>
+    <span class="fig-meta"><span class="fig-sha" title="SHA-256: 77bea3df21e1e1345a7813e7fc08827fc79ae733815becd43ef0634ca690e401">sha256:77bea3df21e1</span><a class="fig-feedback" href="https://feedback.cabinet.directory/p/cabinet/screens?round=cabinet-2026-12-30-r1&amp;capture=INV-HIERARCHY-COLLECTION-ready-1360x840&amp;sha256=77bea3df21e1e1345a7813e7fc08827fc79ae733815becd43ef0634ca690e401&amp;source=poc-local" target="_blank" rel="noopener noreferrer">Give feedback on this screenshot</a></span>
+  </figcaption>
+</figure>
+<h2 id="themes-and-keyboard-navigation">Themes and keyboard navigation</h2>
+<p>Cabinet ships with five built-in themes accessible from the top-bar <strong>Theme</strong> dropdown: <strong>Archival Light</strong>, <strong>Dark Obsidian</strong>, <strong>Warm Linen</strong>, <strong>Nordic Slate</strong>, and <strong>High Contrast</strong>.</p>
+<figure class="doc-figure" data-capture="INV-THEME-MENU-open-1360x840" data-sha256="a42363c633045a2222c3554741f8f5ba5e51cbc104fac9fdcd663321d36fc018">
+  <img src="/img/desktop-guide/theme-menu.png" alt="Cabinet Theme dropdown menu" loading="lazy" width="1360" height="840">
+  <figcaption>
+    <span>Theme dropdown menu offering Archival Light, Dark Obsidian, Warm Linen, Nordic Slate, and High Contrast.</span>
+    <span class="fig-meta"><span class="fig-sha" title="SHA-256: a42363c633045a2222c3554741f8f5ba5e51cbc104fac9fdcd663321d36fc018">sha256:a42363c63304</span><a class="fig-feedback" href="https://feedback.cabinet.directory/p/cabinet/screens?round=cabinet-2026-12-30-r1&amp;capture=INV-THEME-MENU-open-1360x840&amp;sha256=a42363c633045a2222c3554741f8f5ba5e51cbc104fac9fdcd663321d36fc018&amp;source=poc-local" target="_blank" rel="noopener noreferrer">Give feedback on this screenshot</a></span>
+  </figcaption>
+</figure>
+<p>Press <code>Ctrl+K</code> anywhere in the desktop client to open the <strong>Command Palette</strong> and jump to vaults, smart filters, dialogs, or lifecycle actions without leaving the keyboard.</p>
+<figure class="doc-figure" data-capture="DIALOG-COMMAND-PALETTE-open-1360x840" data-sha256="a5060aea770170e3099b2c7a6f216b55d1fb98149655cebae7354925d6ce888e">
+  <img src="/img/desktop-guide/command-palette.png" alt="Cabinet Command Palette dialog" loading="lazy" width="1360" height="840">
+  <figcaption>
+    <span>Command Palette (Ctrl+K) for keyboard navigation across vaults, filters, and actions.</span>
+    <span class="fig-meta"><span class="fig-sha" title="SHA-256: a5060aea770170e3099b2c7a6f216b55d1fb98149655cebae7354925d6ce888e">sha256:a5060aea7701</span><a class="fig-feedback" href="https://feedback.cabinet.directory/p/cabinet/screens?round=cabinet-2026-12-30-r1&amp;capture=DIALOG-COMMAND-PALETTE-open-1360x840&amp;sha256=a5060aea770170e3099b2c7a6f216b55d1fb98149655cebae7354925d6ce888e&amp;source=poc-local" target="_blank" rel="noopener noreferrer">Give feedback on this screenshot</a></span>
+  </figcaption>
+</figure><nav class="pager" aria-label="Guide pagination"><span></span><a href="/docs/inventory/">Inventory &amp; Dual Serialized / Fungible Stock &rarr;</a></nav></article></main>
+  <footer class="footer">
+    <span>Cabinet Documentation · <strong>docs.cabinet.directory</strong></span>
+    <span><a href="/docs/">All Guides</a><a href="/search/">Search</a><a href="/llms.txt">llms.txt</a><a href="https://feedback.cabinet.directory/p/cabinet/screens" target="_blank" rel="noopener noreferrer">Feedback</a></span>
+  </footer>
+  <script src="/assets/js/docs.js"></script>
+</body>
+</html>

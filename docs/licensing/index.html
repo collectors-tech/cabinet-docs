@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Licensing &amp; Offline Access — Cabinet Documentation</title>
+  <meta name="description" content="Ed25519 offline machine certificates, 30-day validation window, Personal &amp; Corporate seats, and non-destructive Read-Only fallback.">
+  <link rel="icon" type="image/svg+xml" href="/img/cabinet-icon.svg">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">
+      <img src="/img/cabinet-icon.svg" alt="Cabinet" width="26" height="26">
+      <span>Cabinet</span>
+      <span class="brand-badge">Docs</span>
+    </a>
+    <nav class="topbar-nav" aria-label="Primary">
+      <a href="/docs/" class="active">Guides</a>
+      <a href="/search/" class="">Search</a>
+      <a href="https://feedback.cabinet.directory/p/cabinet/screens" target="_blank" rel="noopener noreferrer">Visual Feedback</a>
+      <a href="https://licence.cabinet.directory" target="_blank" rel="noopener noreferrer">Licence Portal</a>
+      <button id="theme-toggle" class="theme-btn" type="button" aria-label="Toggle color theme">Dark</button>
+    </nav>
+  </header>
+  <main class="docs-shell"><aside class="sidebar" aria-label="Documentation navigation">
+<div class="sidebar-group">
+<div class="sidebar-group-title">Start Here</div>
+<a href="/docs/getting-started/">Getting Started</a>
+</div>
+<div class="sidebar-group">
+<div class="sidebar-group-title">Core Workspace</div>
+<a href="/docs/inventory/">Inventory &amp; Dual Serialized / Fungible Stock</a>
+<a href="/docs/rapid-scanner/">Rapid Scanner</a>
+<a href="/docs/media-library/">Media Library</a>
+</div>
+<div class="sidebar-group">
+<div class="sidebar-group-title">Acquisition</div>
+<a href="/docs/discoveries/">Discoveries &amp; Market Watch</a>
+<a href="/docs/purchases/">Purchases &amp; Stackry Forwarders</a>
+</div>
+<div class="sidebar-group">
+<div class="sidebar-group-title">Automation</div>
+<a href="/docs/inbox-and-agent/">Unified Inbox &amp; AI Agent</a>
+</div>
+<div class="sidebar-group">
+<div class="sidebar-group-title">Account &amp; Licensing</div>
+<a href="/docs/licensing/" class="active">Licensing &amp; Offline Access</a>
+</div>
+<div class="sidebar-group">
+<div class="sidebar-group-title">Operations</div>
+<a href="/docs/backup-and-recovery/">Backup, Export &amp; Recovery</a>
+</div>
+</aside><article class="article"><div class="card-cat" style="margin-bottom:6px">Account &amp; Licensing</div><h1>Licensing &amp; Offline Access</h1>
+<p>Cabinet uses a local-first licensing model built on signed <strong>Ed25519 offline machine certificates</strong> (<code>KEYGEN-004A</code>), shared in architecture with Sambafied's desktop licensing system.</p>
+<h2 id="licence-modes">Licence modes</h2>
+<ul>
+<li><strong>Personal Portal:</strong> Sign in through the Cabinet Licence Portal (<code>licence.cabinet.directory</code>) to activate and manage your personal seats.</li>
+<li><strong>Corporate / Key Activation:</strong> Enter a licence key directly in the Licence dialog for studio or managed deployments.</li>
+<li><strong>Legacy v1.0 JSON bridge:</strong> Existing v1.0 signed JSON licence files remain supported during migration.</li>
+</ul>
+<h2 id="30-day-offline-window-and-refresh-online">30-day offline window and Refresh Online</h2>
+<p>Once activated, Cabinet stores a cryptographically signed Ed25519 machine certificate bound to your device fingerprint in the OS credential store (Windows DPAPI or Linux/macOS keyring).</p>
+<ul>
+<li>You can work completely offline for up to <strong>30 days</strong> without contacting the licence server.</li>
+<li>A local monotonic clock-floor check prevents clock-rollback tampering.</li>
+<li>Click <strong>Refresh Online</strong> at any time when connected to extend the 30-day offline certificate window.</li>
+</ul>
+<figure class="doc-figure" data-capture="DIALOG-LICENCE-ACTIVE-ready-1360x840" data-sha256="6b21267b9c016d0594eeec1f54665f39538e49d924b9831480b6631d4578c1f0">
+  <img src="/img/desktop-guide/licence-active.png" alt="Cabinet Licence dialog in active state" loading="lazy" width="1360" height="840">
+  <figcaption>
+    <span>Licence dialog showing an active Ed25519 seat, 30-day offline window, and Refresh Online control.</span>
+    <span class="fig-meta"><span class="fig-sha" title="SHA-256: 6b21267b9c016d0594eeec1f54665f39538e49d924b9831480b6631d4578c1f0">sha256:6b21267b9c01</span><a class="fig-feedback" href="https://feedback.cabinet.directory/p/cabinet/screens?round=cabinet-2026-12-30-r1&amp;capture=DIALOG-LICENCE-ACTIVE-ready-1360x840&amp;sha256=6b21267b9c016d0594eeec1f54665f39538e49d924b9831480b6631d4578c1f0&amp;source=poc-local" target="_blank" rel="noopener noreferrer">Give feedback on this screenshot</a></span>
+  </figcaption>
+</figure>
+<h2 id="two-step-deactivate-and-non-destructive-read-only-mode">Two-step Deactivate and non-destructive Read-Only mode</h2>
+<p>Deactivating a seat from the Licence dialog requires a deliberate two-step confirmation so you can move a seat to another machine cleanly.</p>
+<p>If a seat is deactivated or an offline certificate expires past its 30-day window, Cabinet enters <strong>non-destructive Read-Only mode</strong>:</p>
+<ul>
+<li>Your SQLite vaults, photos, audit trails, and reports remain <strong>100% readable and exportable</strong> (CSV, JSON, and <code>VACUUM INTO</code> backups continue to work).</li>
+<li>Write operations pause cleanly until you reactivate a seat or refresh online.</li>
+</ul>
+<blockquote><p><strong>Offline deactivation note:</strong> Deactivating a device while offline marks the local machine as Read-Only immediately; online seat release completes when the portal is contacted or the 30-day certificate expires.</p></blockquote>
+<figure class="doc-figure" data-capture="DIALOG-LICENCE-READONLY-readonly-1360x840" data-sha256="e89fb0709d8808c70da3893bf3096e6dbf06169f0ca2b99697fa6802fc6f70a3">
+  <img src="/img/desktop-guide/licence-readonly.png" alt="Cabinet Licence dialog in deactivated Read-Only state" loading="lazy" width="1360" height="840">
+  <figcaption>
+    <span>Non-destructive Read-Only mode after two-step seat deactivation — all data remains viewable and exportable.</span>
+    <span class="fig-meta"><span class="fig-sha" title="SHA-256: e89fb0709d8808c70da3893bf3096e6dbf06169f0ca2b99697fa6802fc6f70a3">sha256:e89fb0709d88</span><a class="fig-feedback" href="https://feedback.cabinet.directory/p/cabinet/screens?round=cabinet-2026-12-30-r1&amp;capture=DIALOG-LICENCE-READONLY-readonly-1360x840&amp;sha256=e89fb0709d8808c70da3893bf3096e6dbf06169f0ca2b99697fa6802fc6f70a3&amp;source=poc-local" target="_blank" rel="noopener noreferrer">Give feedback on this screenshot</a></span>
+  </figcaption>
+</figure><nav class="pager" aria-label="Guide pagination"><a href="/docs/media-library/">&larr; Media Library</a><a href="/docs/backup-and-recovery/">Backup, Export &amp; Recovery &rarr;</a></nav></article></main>
+  <footer class="footer">
+    <span>Cabinet Documentation · <strong>docs.cabinet.directory</strong></span>
+    <span><a href="/docs/">All Guides</a><a href="/search/">Search</a><a href="/llms.txt">llms.txt</a><a href="https://feedback.cabinet.directory/p/cabinet/screens" target="_blank" rel="noopener noreferrer">Feedback</a></span>
+  </footer>
+  <script src="/assets/js/docs.js"></script>
+</body>
+</html>

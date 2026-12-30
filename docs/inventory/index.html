@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inventory &amp; Dual Serialized / Fungible Stock — Cabinet Documentation</title>
+  <meta name="description" content="Nested locations, Smart Filters, Shelf Grid vs. Dense Table, Inspector editing, and all 6 lifecycle actions.">
+  <link rel="icon" type="image/svg+xml" href="/img/cabinet-icon.svg">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">
+      <img src="/img/cabinet-icon.svg" alt="Cabinet" width="26" height="26">
+      <span>Cabinet</span>
+      <span class="brand-badge">Docs</span>
+    </a>
+    <nav class="topbar-nav" aria-label="Primary">
+      <a href="/docs/" class="active">Guides</a>
+      <a href="/search/" class="">Search</a>
+      <a href="https://feedback.cabinet.directory/p/cabinet/screens" target="_blank" rel="noopener noreferrer">Visual Feedback</a>
+      <a href="https://licence.cabinet.directory" target="_blank" rel="noopener noreferrer">Licence Portal</a>
+      <button id="theme-toggle" class="theme-btn" type="button" aria-label="Toggle color theme">Dark</button>
+    </nav>
+  </header>
+  <main class="docs-shell"><aside class="sidebar" aria-label="Documentation navigation">
+<div class="sidebar-group">
+<div class="sidebar-group-title">Start Here</div>
+<a href="/docs/getting-started/">Getting Started</a>
+</div>
+<div class="sidebar-group">
+<div class="sidebar-group-title">Core Workspace</div>
+<a href="/docs/inventory/" class="active">Inventory &amp; Dual Serialized / Fungible Stock</a>
+<a href="/docs/rapid-scanner/">Rapid Scanner</a>
+<a href="/docs/media-library/">Media Library</a>
+</div>
+<div class="sidebar-group">
+<div class="sidebar-group-title">Acquisition</div>
+<a href="/docs/discoveries/">Discoveries &amp; Market Watch</a>
+<a href="/docs/purchases/">Purchases &amp; Stackry Forwarders</a>
+</div>
+<div class="sidebar-group">
+<div class="sidebar-group-title">Automation</div>
+<a href="/docs/inbox-and-agent/">Unified Inbox &amp; AI Agent</a>
+</div>
+<div class="sidebar-group">
+<div class="sidebar-group-title">Account &amp; Licensing</div>
+<a href="/docs/licensing/">Licensing &amp; Offline Access</a>
+</div>
+<div class="sidebar-group">
+<div class="sidebar-group-title">Operations</div>
+<a href="/docs/backup-and-recovery/">Backup, Export &amp; Recovery</a>
+</div>
+</aside><article class="article"><div class="card-cat" style="margin-bottom:6px">Core Workspace</div><h1>Inventory &amp; Dual Serialized / Fungible Stock</h1>
+<p>Cabinet's Inventory workspace manages two fundamentally different stock models side by side without forcing compromises on either.</p>
+<h2 id="serialized-items-vs-fungible-stock">Serialized items vs. fungible stock</h2>
+<ul>
+<li><strong>Serialized items</strong> represent unique individual pieces (for example, a numbered 1:18 AUTOart model or a Seiko watch). Each item tracks its own <strong>Item type</strong>, <strong>Condition</strong> (from that item type's configured condition scale), <strong>Packaging grade</strong> (boxed, sealed, loose), serial or grading certificate number, insured status, and valuation history.</li>
+<li><strong>Fungible stock</strong> represents countable quantities (such as Eneloop AA packs, DeWalt batteries, or spare NVMe SSDs) with <strong>on-hand quantity</strong>, <strong>minimum reorder threshold</strong>, and automatic <strong>Low Stock</strong> alerts.</li>
+</ul>
+<figure class="doc-figure" data-capture="INV-TABLE-LIGHT-ready-1360x840" data-sha256="1c117eb95e992c13a4b64f240bc75eee78d325a5c62ee0de1ed3a85a5bc23cbe">
+  <img src="/img/desktop-guide/inventory-table.png" alt="Cabinet Inventory table view in Archival Light theme" loading="lazy" width="1360" height="840">
+  <figcaption>
+    <span>Cabinet Inventory workspace in Archival Light with nested Location tree, Smart Filters, dense table, and Right Split Inspector.</span>
+    <span class="fig-meta"><span class="fig-sha" title="SHA-256: 1c117eb95e992c13a4b64f240bc75eee78d325a5c62ee0de1ed3a85a5bc23cbe">sha256:1c117eb95e99</span><a class="fig-feedback" href="https://feedback.cabinet.directory/p/cabinet/screens?round=cabinet-2026-12-30-r1&amp;capture=INV-TABLE-LIGHT-ready-1360x840&amp;sha256=1c117eb95e992c13a4b64f240bc75eee78d325a5c62ee0de1ed3a85a5bc23cbe&amp;source=poc-local" target="_blank" rel="noopener noreferrer">Give feedback on this screenshot</a></span>
+  </figcaption>
+</figure>
+<h2 id="nested-locations-and-smart-filters">Nested locations and Smart Filters</h2>
+<p>The left pane combines a nested <strong>Location tree</strong> (with live item counts and materialized paths) and one-click <strong>Smart Filters</strong>:</p>
+<ul>
+<li><strong>Low Stock:</strong> Fungible stock items at or below their reorder threshold.</li>
+<li><strong>Checked Out:</strong> Items currently loaned or checked out to a person or project.</li>
+<li><strong>Serialized:</strong> Unique graded or numbered collectibles.</li>
+<li><strong>Fungible Stock:</strong> Countable consumables and spare parts.</li>
+<li><strong>Uninsured &gt; $250:</strong> High-value items missing insurance coverage.</li>
+<li><strong>Sold / Disposed:</strong> Archived historical records preserved for provenance and tax reporting.</li>
+</ul>
+<figure class="doc-figure" data-capture="INV-FILTER-LOWSTOCK-filtered-1360x840" data-sha256="03ff2ad117a7be5ec92eda97269dc8a6bbeb78883b90c056ec382844367e4e8e">
+  <img src="/img/desktop-guide/inventory-low-stock.png" alt="Cabinet Inventory filtered by Low Stock" loading="lazy" width="1360" height="840">
+  <figcaption>
+    <span>Low Stock smart filter isolating fungible items below their reorder threshold.</span>
+    <span class="fig-meta"><span class="fig-sha" title="SHA-256: 03ff2ad117a7be5ec92eda97269dc8a6bbeb78883b90c056ec382844367e4e8e">sha256:03ff2ad117a7</span><a class="fig-feedback" href="https://feedback.cabinet.directory/p/cabinet/screens?round=cabinet-2026-12-30-r1&amp;capture=INV-FILTER-LOWSTOCK-filtered-1360x840&amp;sha256=03ff2ad117a7be5ec92eda97269dc8a6bbeb78883b90c056ec382844367e4e8e&amp;source=poc-local" target="_blank" rel="noopener noreferrer">Give feedback on this screenshot</a></span>
+  </figcaption>
+</figure>
+<h2 id="shelf-grid-dense-table-and-right-split-inspector">Shelf Grid, Dense Table, and Right Split Inspector</h2>
+<p>Toggle between <strong>Dense Table</strong> (keyboard navigation with <code>j</code>/<code>k</code> and multi-select bulk actions) and <strong>Shelf Grid</strong> (<code>g</code>) for visual browsing.</p>
+<figure class="doc-figure" data-capture="INV-GRID-LIGHT-ready-1360x840" data-sha256="d9a639ca121634084bd6133480e3ca70feab3374378a8c618a7fea33a99bbffe">
+  <img src="/img/desktop-guide/inventory-grid.png" alt="Cabinet Inventory Shelf Grid view" loading="lazy" width="1360" height="840">
+  <figcaption>
+    <span>Shelf Grid mode showing visual item cards alongside the Location tree and Inspector.</span>
+    <span class="fig-meta"><span class="fig-sha" title="SHA-256: d9a639ca121634084bd6133480e3ca70feab3374378a8c618a7fea33a99bbffe">sha256:d9a639ca1216</span><a class="fig-feedback" href="https://feedback.cabinet.directory/p/cabinet/screens?round=cabinet-2026-12-30-r1&amp;capture=INV-GRID-LIGHT-ready-1360x840&amp;sha256=d9a639ca121634084bd6133480e3ca70feab3374378a8c618a7fea33a99bbffe&amp;source=poc-local" target="_blank" rel="noopener noreferrer">Give feedback on this screenshot</a></span>
+  </figcaption>
+</figure>
+<p>Selecting any row or card opens the <strong>Right Split Inspector</strong>, where you can edit condition, packaging, valuation, insurance status, and notes inline, inspect the item's QR/barcode label, and review its append-only <strong>Audit Trail</strong>.</p>
+<h2 id="all-6-lifecycle-actions">All 6 lifecycle actions</h2>
+<p>Every inventory change writes an immutable event to the vault's <code>lifecycle_events</code> ledger:</p>
+<ol>
+<li><strong>Add (Quick Intake):</strong> Create a serialized or fungible record with initial location, taxonomy, and valuation.</li>
+<li><strong>Locate:</strong> Jump directly to the item's physical bin or shelf in the Location tree.</li>
+<li><strong>Move / Transfer:</strong> Reassign an item (or partial quantity of fungible stock) to another location.</li>
+<li><strong>Stocktake / Count:</strong> Reconcile physical counts against expected on-hand quantities.</li>
+<li><strong>Check-Out / Return:</strong> Track who borrowed an item, when it left, and when it returned.</li>
+<li><strong>Sell / Dispose:</strong> Record sale proceeds, fees, buyer notes, or disposal without losing historical provenance.</li>
+</ol>
+<figure class="doc-figure" data-capture="DIALOG-QUICK-INTAKE-open-1360x840" data-sha256="577fca93b5870f4130dd2a28fa5a9af443d53e1fbdb4c4551d13034fefd2bda2">
+  <img src="/img/desktop-guide/quick-intake.png" alt="Cabinet Quick Intake dialog" loading="lazy" width="1360" height="840">
+  <figcaption>
+    <span>Quick Intake dialog for adding serialized or fungible items with immediate location assignment.</span>
+    <span class="fig-meta"><span class="fig-sha" title="SHA-256: 577fca93b5870f4130dd2a28fa5a9af443d53e1fbdb4c4551d13034fefd2bda2">sha256:577fca93b587</span><a class="fig-feedback" href="https://feedback.cabinet.directory/p/cabinet/screens?round=cabinet-2026-12-30-r1&amp;capture=DIALOG-QUICK-INTAKE-open-1360x840&amp;sha256=577fca93b5870f4130dd2a28fa5a9af443d53e1fbdb4c4551d13034fefd2bda2&amp;source=poc-local" target="_blank" rel="noopener noreferrer">Give feedback on this screenshot</a></span>
+  </figcaption>
+</figure><nav class="pager" aria-label="Guide pagination"><a href="/docs/getting-started/">&larr; Getting Started</a><a href="/docs/rapid-scanner/">Rapid Scanner &rarr;</a></nav></article></main>
+  <footer class="footer">
+    <span>Cabinet Documentation · <strong>docs.cabinet.directory</strong></span>
+    <span><a href="/docs/">All Guides</a><a href="/search/">Search</a><a href="/llms.txt">llms.txt</a><a href="https://feedback.cabinet.directory/p/cabinet/screens" target="_blank" rel="noopener noreferrer">Feedback</a></span>
+  </footer>
+  <script src="/assets/js/docs.js"></script>
+</body>
+</html>

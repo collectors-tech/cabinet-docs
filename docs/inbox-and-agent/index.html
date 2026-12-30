@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unified Inbox &amp; AI Agent — Cabinet Documentation</title>
+  <meta name="description" content="Threaded intake for email receipts, Telegram bot photos, Stackry notices, and explicit Approve &amp; Execute agent actions.">
+  <link rel="icon" type="image/svg+xml" href="/img/cabinet-icon.svg">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">
+      <img src="/img/cabinet-icon.svg" alt="Cabinet" width="26" height="26">
+      <span>Cabinet</span>
+      <span class="brand-badge">Docs</span>
+    </a>
+    <nav class="topbar-nav" aria-label="Primary">
+      <a href="/docs/" class="active">Guides</a>
+      <a href="/search/" class="">Search</a>
+      <a href="https://feedback.cabinet.directory/p/cabinet/screens" target="_blank" rel="noopener noreferrer">Visual Feedback</a>
+      <a href="https://licence.cabinet.directory" target="_blank" rel="noopener noreferrer">Licence Portal</a>
+      <button id="theme-toggle" class="theme-btn" type="button" aria-label="Toggle color theme">Dark</button>
+    </nav>
+  </header>
+  <main class="docs-shell"><aside class="sidebar" aria-label="Documentation navigation">
+<div class="sidebar-group">
+<div class="sidebar-group-title">Start Here</div>
+<a href="/docs/getting-started/">Getting Started</a>
+</div>
+<div class="sidebar-group">
+<div class="sidebar-group-title">Core Workspace</div>
+<a href="/docs/inventory/">Inventory &amp; Dual Serialized / Fungible Stock</a>
+<a href="/docs/rapid-scanner/">Rapid Scanner</a>
+<a href="/docs/media-library/">Media Library</a>
+</div>
+<div class="sidebar-group">
+<div class="sidebar-group-title">Acquisition</div>
+<a href="/docs/discoveries/">Discoveries &amp; Market Watch</a>
+<a href="/docs/purchases/">Purchases &amp; Stackry Forwarders</a>
+</div>
+<div class="sidebar-group">
+<div class="sidebar-group-title">Automation</div>
+<a href="/docs/inbox-and-agent/" class="active">Unified Inbox &amp; AI Agent</a>
+</div>
+<div class="sidebar-group">
+<div class="sidebar-group-title">Account &amp; Licensing</div>
+<a href="/docs/licensing/">Licensing &amp; Offline Access</a>
+</div>
+<div class="sidebar-group">
+<div class="sidebar-group-title">Operations</div>
+<a href="/docs/backup-and-recovery/">Backup, Export &amp; Recovery</a>
+</div>
+</aside><article class="article"><div class="card-cat" style="margin-bottom:6px">Automation</div><h1>Unified Inbox &amp; AI Agent</h1>
+<p>The <strong>Unified Inbox</strong> turns scattered operational signals — email order receipts, Telegram photos, Stackry consolidation notices, low-stock warnings, and overdue check-out reminders — into structured, auditable threads assisted by <strong>Cabinet Agent</strong>.</p>
+<h2 id="threaded-intake-and-telegram-integration">Threaded intake and Telegram integration</h2>
+<ul>
+<li><strong>Email &amp; forwarder notices:</strong> Parsed into structured draft actions (create Purchase Order, match Stackry parcel, update tracking).</li>
+<li><strong>Telegram bot (outbound long polling):</strong> Cabinet connects to Telegram via outbound long polling rather than exposing a public webhook. Store your BotFather token as a write-only profile secret in <strong>Settings → Integrations</strong> and use <strong>Test connection</strong> to verify the bot username. Photos sent to your bot arrive as Inbox threads and Media assets.</li>
+<li><strong>Vault alerts:</strong> Low-stock thresholds and overdue check-outs surface as actionable threads rather than dismissible toast notifications.</li>
+</ul>
+<h2 id="cabinet-agent-confirmation-boundary">Cabinet Agent confirmation boundary</h2>
+<p>Whether you open <strong>Cabinet Agent</strong> from the compact header drawer or expand into a full <strong>Unified Inbox</strong> thread, the same safety rules apply:</p>
+<ul>
+<li>The Agent preserves active vault, route, and selected-record context.</li>
+<li>Every proposed write (creating an item, receiving a PO, moving stock, or linking media) appears as an inspectable <strong>Proposed Action</strong> card.</li>
+<li>Nothing modifies your SQLite vault until you click <strong>Approve &amp; Execute</strong>, and every executed action is recorded in the <strong>Action Timeline</strong> and <code>lifecycle_events</code> audit ledger.</li>
+</ul>
+<figure class="doc-figure" data-capture="INBOX-THREAD-ready-1360x840" data-sha256="3f437413d8934f496755760fc2440946a479125249e5beb3f7fe1d52831484d8">
+  <img src="/img/desktop-guide/inbox-thread.png" alt="Cabinet Unified Inbox and AI Agent thread" loading="lazy" width="1360" height="840">
+  <figcaption>
+    <span>Unified Inbox thread with Cabinet Agent proposals and explicit Approve &amp; Execute cards.</span>
+    <span class="fig-meta"><span class="fig-sha" title="SHA-256: 3f437413d8934f496755760fc2440946a479125249e5beb3f7fe1d52831484d8">sha256:3f437413d893</span><a class="fig-feedback" href="https://feedback.cabinet.directory/p/cabinet/screens?round=cabinet-2026-12-30-r1&amp;capture=INBOX-THREAD-ready-1360x840&amp;sha256=3f437413d8934f496755760fc2440946a479125249e5beb3f7fe1d52831484d8&amp;source=poc-local" target="_blank" rel="noopener noreferrer">Give feedback on this screenshot</a></span>
+  </figcaption>
+</figure><nav class="pager" aria-label="Guide pagination"><a href="/docs/purchases/">&larr; Purchases &amp; Stackry Forwarders</a><a href="/docs/media-library/">Media Library &rarr;</a></nav></article></main>
+  <footer class="footer">
+    <span>Cabinet Documentation · <strong>docs.cabinet.directory</strong></span>
+    <span><a href="/docs/">All Guides</a><a href="/search/">Search</a><a href="/llms.txt">llms.txt</a><a href="https://feedback.cabinet.directory/p/cabinet/screens" target="_blank" rel="noopener noreferrer">Feedback</a></span>
+  </footer>
+  <script src="/assets/js/docs.js"></script>
+</body>
+</html>

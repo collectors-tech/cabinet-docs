@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home — Cabinet Documentation</title>
+  <meta name="description" content="Official documentation for Cabinet desktop inventory and collection manager.">
+  <link rel="icon" type="image/svg+xml" href="/img/cabinet-icon.svg">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">
+      <img src="/img/cabinet-icon.svg" alt="Cabinet" width="26" height="26">
+      <span>Cabinet</span>
+      <span class="brand-badge">Docs</span>
+    </a>
+    <nav class="topbar-nav" aria-label="Primary">
+      <a href="/docs/" class="">Guides</a>
+      <a href="/search/" class="">Search</a>
+      <a href="https://feedback.cabinet.directory/p/cabinet/screens" target="_blank" rel="noopener noreferrer">Visual Feedback</a>
+      <a href="https://licence.cabinet.directory" target="_blank" rel="noopener noreferrer">Licence Portal</a>
+      <button id="theme-toggle" class="theme-btn" type="button" aria-label="Toggle color theme">Dark</button>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <h1>Cabinet Documentation</h1>
+      <p>Local-first desktop inventory and collection management for serialized collectibles and fungible stock — built with Rust, Slint, and SQLite WAL + FTS5.</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="/docs/getting-started/">Start with Getting Started</a>
+        <a class="btn-secondary" href="/docs/">Browse All 9 Guides</a>
+        <a class="btn-secondary" href="/search/">Search Docs</a>
+      </div>
+    </section>
+    <section class="card-grid" aria-label="Documentation guides"><a class="card" href="/docs/getting-started/"><span class="card-cat">Start Here</span><h3>Getting Started</h3><p>First launch, local SQLite vaults, primary hierarchy setup, themes, and keyboard navigation.</p></a>
+<a class="card" href="/docs/inventory/"><span class="card-cat">Core Workspace</span><h3>Inventory &amp; Dual Serialized / Fungible Stock</h3><p>Nested locations, Smart Filters, Shelf Grid vs. Dense Table, Inspector editing, and all 6 lifecycle actions.</p></a>
+<a class="card" href="/docs/rapid-scanner/"><span class="card-cat">Core Workspace</span><h3>Rapid Scanner</h3><p>USB-HID barcode wedge, camera scanning, QR bin-location switching, and Stocktake mode.</p></a>
+<a class="card" href="/docs/discoveries/"><span class="card-cat">Acquisition</span><h3>Discoveries &amp; Market Watch</h3><p>Unified Wishlist and Market Watch dashboard with saved searches and one-click triage.</p></a>
+<a class="card" href="/docs/purchases/"><span class="card-cat">Acquisition</span><h3>Purchases &amp; Stackry Forwarders</h3><p>Purchase Orders, eBay &amp; Stackry parcel matching, and true landed-cost calculation.</p></a>
+<a class="card" href="/docs/inbox-and-agent/"><span class="card-cat">Automation</span><h3>Unified Inbox &amp; AI Agent</h3><p>Threaded intake for email receipts, Telegram bot photos, Stackry notices, and explicit Approve &amp; Execute agent actions.</p></a>
+<a class="card" href="/docs/media-library/"><span class="card-cat">Core Workspace</span><h3>Media Library</h3><p>Standalone photo and evidence library with All, Unlinked, and Linked triage views.</p></a>
+<a class="card" href="/docs/licensing/"><span class="card-cat">Account &amp; Licensing</span><h3>Licensing &amp; Offline Access</h3><p>Ed25519 offline machine certificates, 30-day validation window, Personal &amp; Corporate seats, and non-destructive Read-Only fallback.</p></a>
+<a class="card" href="/docs/backup-and-recovery/"><span class="card-cat">Operations</span><h3>Backup, Export &amp; Recovery</h3><p>SQLite WAL + FTS5 storage, consistent VACUUM INTO backups, CSV/JSON exports, valuation reports, and local-first privacy.</p></a></section>
+  </main>
+  <footer class="footer">
+    <span>Cabinet Documentation · <strong>docs.cabinet.directory</strong></span>
+    <span><a href="/docs/">All Guides</a><a href="/search/">Search</a><a href="/llms.txt">llms.txt</a><a href="https://feedback.cabinet.directory/p/cabinet/screens" target="_blank" rel="noopener noreferrer">Feedback</a></span>
+  </footer>
+  <script src="/assets/js/docs.js"></script>
+</body>
+</html>

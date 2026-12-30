@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rapid Scanner — Cabinet Documentation</title>
+  <meta name="description" content="USB-HID barcode wedge, camera scanning, QR bin-location switching, and Stocktake mode.">
+  <link rel="icon" type="image/svg+xml" href="/img/cabinet-icon.svg">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">
+      <img src="/img/cabinet-icon.svg" alt="Cabinet" width="26" height="26">
+      <span>Cabinet</span>
+      <span class="brand-badge">Docs</span>
+    </a>
+    <nav class="topbar-nav" aria-label="Primary">
+      <a href="/docs/" class="active">Guides</a>
+      <a href="/search/" class="">Search</a>
+      <a href="https://feedback.cabinet.directory/p/cabinet/screens" target="_blank" rel="noopener noreferrer">Visual Feedback</a>
+      <a href="https://licence.cabinet.directory" target="_blank" rel="noopener noreferrer">Licence Portal</a>
+      <button id="theme-toggle" class="theme-btn" type="button" aria-label="Toggle color theme">Dark</button>
+    </nav>
+  </header>
+  <main class="docs-shell"><aside class="sidebar" aria-label="Documentation navigation">
+<div class="sidebar-group">
+<div class="sidebar-group-title">Start Here</div>
+<a href="/docs/getting-started/">Getting Started</a>
+</div>
+<div class="sidebar-group">
+<div class="sidebar-group-title">Core Workspace</div>
+<a href="/docs/inventory/">Inventory &amp; Dual Serialized / Fungible Stock</a>
+<a href="/docs/rapid-scanner/" class="active">Rapid Scanner</a>
+<a href="/docs/media-library/">Media Library</a>
+</div>
+<div class="sidebar-group">
+<div class="sidebar-group-title">Acquisition</div>
+<a href="/docs/discoveries/">Discoveries &amp; Market Watch</a>
+<a href="/docs/purchases/">Purchases &amp; Stackry Forwarders</a>
+</div>
+<div class="sidebar-group">
+<div class="sidebar-group-title">Automation</div>
+<a href="/docs/inbox-and-agent/">Unified Inbox &amp; AI Agent</a>
+</div>
+<div class="sidebar-group">
+<div class="sidebar-group-title">Account &amp; Licensing</div>
+<a href="/docs/licensing/">Licensing &amp; Offline Access</a>
+</div>
+<div class="sidebar-group">
+<div class="sidebar-group-title">Operations</div>
+<a href="/docs/backup-and-recovery/">Backup, Export &amp; Recovery</a>
+</div>
+</aside><article class="article"><div class="card-cat" style="margin-bottom:6px">Core Workspace</div><h1>Rapid Scanner</h1>
+<p>The <strong>Rapid Scanner</strong> workspace turns a USB-HID barcode scanner, QR label printer, or desktop camera into a high-speed intake and audit station.</p>
+<h2 id="three-scanning-modes">Three scanning modes</h2>
+<p>Switch between three purpose-built modes at the top of the Rapid Scanner workspace:</p>
+<ul>
+<li><strong>Rapid Intake:</strong> Scan UPC, EAN, SKU, or custom asset barcodes to create or increment items directly into the active target location.</li>
+<li><strong>Quick Lookup:</strong> Scan any item or bin label to inspect its current record, location, condition, and audit history without modifying quantities.</li>
+<li><strong>Stocktake:</strong> Walk through a shelf or storage bin and scan every item present; Cabinet records live count reconciliations and highlights variances.</li>
+</ul>
+<figure class="doc-figure" data-capture="SCANNER-INTAKE-ready-1360x840" data-sha256="8db3d749eae6e7cc3a173db8e38d5da322befb278a844c522459a2488de52913">
+  <img src="/img/desktop-guide/scanner-intake.png" alt="Cabinet Rapid Scanner Intake mode" loading="lazy" width="1360" height="840">
+  <figcaption>
+    <span>Rapid Scanner in Intake mode with USB-HID / QR bin target switching and demo scan triggers.</span>
+    <span class="fig-meta"><span class="fig-sha" title="SHA-256: 8db3d749eae6e7cc3a173db8e38d5da322befb278a844c522459a2488de52913">sha256:8db3d749eae6</span><a class="fig-feedback" href="https://feedback.cabinet.directory/p/cabinet/screens?round=cabinet-2026-12-30-r1&amp;capture=SCANNER-INTAKE-ready-1360x840&amp;sha256=8db3d749eae6e7cc3a173db8e38d5da322befb278a844c522459a2488de52913&amp;source=poc-local" target="_blank" rel="noopener noreferrer">Give feedback on this screenshot</a></span>
+  </figcaption>
+</figure>
+<h2 id="qr-bin-location-auto-switching">QR bin-location auto-switching</h2>
+<p>Every Location in Cabinet has a unique QR code (for example, <code>LOC-GARAGE-RACK1-BIN4</code>). Scanning a Location QR label in <strong>Rapid Intake</strong> or <strong>Stocktake</strong> automatically switches your active target location so you can scan ten items in a row without touching the mouse.</p>
+<figure class="doc-figure" data-capture="SCANNER-LOOKUP-ready-1360x840" data-sha256="0b5f46f4112fb550b5afea201ad5357dea20caab6caa1d5594a27b45521c05cf">
+  <img src="/img/desktop-guide/scanner-lookup.png" alt="Cabinet Rapid Scanner Quick Lookup mode" loading="lazy" width="1360" height="840">
+  <figcaption>
+    <span>Rapid Scanner in Quick Lookup mode for instant barcode identification and location verification.</span>
+    <span class="fig-meta"><span class="fig-sha" title="SHA-256: 0b5f46f4112fb550b5afea201ad5357dea20caab6caa1d5594a27b45521c05cf">sha256:0b5f46f4112f</span><a class="fig-feedback" href="https://feedback.cabinet.directory/p/cabinet/screens?round=cabinet-2026-12-30-r1&amp;capture=SCANNER-LOOKUP-ready-1360x840&amp;sha256=0b5f46f4112fb550b5afea201ad5357dea20caab6caa1d5594a27b45521c05cf&amp;source=poc-local" target="_blank" rel="noopener noreferrer">Give feedback on this screenshot</a></span>
+  </figcaption>
+</figure>
+<h2 id="unlabeled-items-and-visual-id">Unlabeled items and visual ID</h2>
+<p>When an item has no barcode (such as vintage loose collectibles or custom parts), trigger a <strong>Visual ID Snap</strong> from the scanner bar to capture a photo into the Media Library and pre-populate draft item details for review before saving.</p>
+<figure class="doc-figure" data-capture="SCANNER-STOCKTAKE-ready-1360x840" data-sha256="ecd8104fa40bd80b4da6ac15810c3d4f9e607bfdab5b3ce00e09d7ba45377407">
+  <img src="/img/desktop-guide/scanner-stocktake.png" alt="Cabinet Rapid Scanner Stocktake mode" loading="lazy" width="1360" height="840">
+  <figcaption>
+    <span>Rapid Scanner in Stocktake mode recording live count reconciliations against expected quantities.</span>
+    <span class="fig-meta"><span class="fig-sha" title="SHA-256: ecd8104fa40bd80b4da6ac15810c3d4f9e607bfdab5b3ce00e09d7ba45377407">sha256:ecd8104fa40b</span><a class="fig-feedback" href="https://feedback.cabinet.directory/p/cabinet/screens?round=cabinet-2026-12-30-r1&amp;capture=SCANNER-STOCKTAKE-ready-1360x840&amp;sha256=ecd8104fa40bd80b4da6ac15810c3d4f9e607bfdab5b3ce00e09d7ba45377407&amp;source=poc-local" target="_blank" rel="noopener noreferrer">Give feedback on this screenshot</a></span>
+  </figcaption>
+</figure><nav class="pager" aria-label="Guide pagination"><a href="/docs/inventory/">&larr; Inventory &amp; Dual Serialized / Fungible Stock</a><a href="/docs/discoveries/">Discoveries &amp; Market Watch &rarr;</a></nav></article></main>
+  <footer class="footer">
+    <span>Cabinet Documentation · <strong>docs.cabinet.directory</strong></span>
+    <span><a href="/docs/">All Guides</a><a href="/search/">Search</a><a href="/llms.txt">llms.txt</a><a href="https://feedback.cabinet.directory/p/cabinet/screens" target="_blank" rel="noopener noreferrer">Feedback</a></span>
+  </footer>
+  <script src="/assets/js/docs.js"></script>
+</body>
+</html>

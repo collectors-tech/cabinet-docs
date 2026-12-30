@@ -45,7 +45,7 @@ def main() -> int:
         if actual_sha != expected_sha:
             errors.append(f"SHA-256 mismatch for {rel}: expected {expected_sha}, got {actual_sha}")
 
-    for required in ("index.html", "404.html", "docs/index.html", "search/index.html", "search-index.json", "llms.txt", "llms-full.txt", "sitemap.xml", "robots.txt"):
+    for required in ("index.html", "404.html", "favicon.svg", "favicon_light.svg", "favicon.ico", "favicon.png", "favicon_light.png", "apple-touch-icon.png", "img/cabinet-icon.svg", "docs/index.html", "search/index.html", "search-index.json", "llms.txt", "llms-full.txt", "sitemap.xml", "robots.txt"):
         if required not in files_map:
             errors.append(f"Required static artifact missing: {required}")
 
